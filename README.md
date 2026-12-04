@@ -1,6 +1,6 @@
 # Hi there! 👋 I'm David
 
-**Software Engineer building AI and legal-tech products for Africa**
+**Software Engineer building AI products from Africa to the World**
 
 ![Profile Views](https://komarev.com/ghpvc/?username=Davemaina1&color=brightgreen)
 
