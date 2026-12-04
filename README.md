@@ -10,6 +10,7 @@
 
 - 🔎 Retrieval-augmented and LLM-powered products, from data pipelines to evaluation
 - 🤝 Contributing to open source, including [Open Chat Studio](https://github.com/dimagi/open-chat-studio)
+- 🧠 Contributing to Google DeepMind's [Concordia](https://github.com/google-deepmind/concordia) (generative agent-based modelling): [PR #479](https://github.com/google-deepmind/concordia/pull/479)
 - 🧪 Testing-first: pytest, Vitest and Playwright over "it works on my machine"
 
 ---
