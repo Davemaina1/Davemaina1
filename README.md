@@ -49,7 +49,7 @@
         <img src="https://github-readme-streak-stats.herokuapp.com/?user=Davemaina1&theme=radical" alt="GitHub Streak" />
       </td>
       <td>
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Davemaina1&hide&layout=compact&theme=dark" alt="Top Languages" />
+        <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Davemaina1&theme=radical" alt="GitHub Stats" />
       </td>
     </tr>
   </table>
