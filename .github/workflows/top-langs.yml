@@ -11,15 +11,18 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Generate card
+        if: env.PROFILE_TOKEN != ''
         env:
-          # Optional: add a read-only PROFILE_TOKEN secret to include private repos.
-          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          # Needs a read-only PROFILE_TOKEN secret; without it this job does nothing.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/top_langs.py
       - name: Commit if changed
+        if: env.PROFILE_TOKEN != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
