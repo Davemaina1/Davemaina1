@@ -19,7 +19,10 @@ COLORS = ["#bd93f9", "#ff79c6", "#8be9fd", "#50fa7b", "#ffb86c", "#f1fa8c"]
 def fetch_repos():
     repos, page = [], 1
     while True:
-        url = f"https://api.github.com/user/repos?per_page=100&page={page}&affiliation=owner"
+        if os.environ.get("PROFILE_TOKEN"):  # personal token: includes private repos
+            url = f"https://api.github.com/user/repos?per_page=100&page={page}&affiliation=owner"
+        else:  # Actions token has no user identity: public repos only
+            url = f"https://api.github.com/users/{USER}/repos?per_page=100&page={page}&type=owner"
         req = urllib.request.Request(url, headers={
             "Authorization": f"Bearer {TOKEN}",
             "Accept": "application/vnd.github+json",
