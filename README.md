@@ -9,8 +9,9 @@
 ## **What I'm working on**
 
 - 🔎 Retrieval-augmented and LLM-powered products, from data pipelines to evaluation
-- 🤝 Contributing to open source, including [Open Chat Studio](https://github.com/dimagi/open-chat-studio)
-- 🧠 Contributing to Google DeepMind's [Concordia](https://github.com/google-deepmind/concordia) (generative agent-based modelling): [PR #479](https://github.com/google-deepmind/concordia/pull/479)
+- 🌍 Admitted to [UNDP Every Language Matters (ELM)](https://www.undp.org/digital-innovation/every-language-matters) (UNDP Digital, AI and Innovation Hub)
+- 🤝 Contributing to open source, including [Open Chat Studio](https://github.com/dimagi/open-chat-studio) (13 merged PRs)
+- 🧠 Contributing to Google DeepMind open source: merged [gbench PR #77](https://github.com/google-deepmind/gbench/pull/77) (multilingual ASR Unicode normalization) and open [Concordia PR #479](https://github.com/google-deepmind/concordia/pull/479)
 - 🧪 Testing-first: pytest, Vitest and Playwright over "it works on my machine"
 
 ---
