@@ -1,7 +1,7 @@
-"""Generate assets/top-langs.svg: share of repos by primary language.
+"""Generate GitHub-native light and dark language breakdown SVGs.
 
 Uses only the standard library. Reads GITHUB_TOKEN (or PROFILE_TOKEN for
-private repos). Only language names and counts are written, never repo names.
+private repos). Only language names and percentages are written, never repo names.
 """
 import json
 import os
@@ -11,9 +11,40 @@ from collections import Counter
 
 USER = os.environ.get("PROFILE_USER", "Davemaina1")
 TOKEN = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
-OUT = os.environ.get("OUT", "assets/top-langs.svg")
+OUT_DIR = os.environ.get("OUT_DIR", "assets")
 TOP_N = 6
-COLORS = ["#bd93f9", "#ff79c6", "#8be9fd", "#50fa7b", "#ffb86c", "#f1fa8c"]
+
+LANG_COLORS = {
+    "Python": "#3572A5",
+    "TypeScript": "#3178C6",
+    "JavaScript": "#f1e05a",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "Shell": "#89e051",
+    "Jupyter Notebook": "#DA5B0B",
+    "Dockerfile": "#384d54",
+    "SQL": "#e38c00",
+}
+FALLBACK_COLORS = ["#6e7781", "#8250df", "#1a7f37", "#bf8700", "#cf222e", "#0969da"]
+
+THEMES = {
+    "light": {
+        "bg": "#ffffff",
+        "border": "#d0d7de",
+        "text": "#1f2328",
+        "muted": "#656d76",
+        "track": "#eaeef2",
+    },
+    "dark": {
+        "bg": "#0d1117",
+        "border": "#30363d",
+        "text": "#e6edf3",
+        "muted": "#8b949e",
+        "track": "#21262d",
+    },
+}
 
 
 def fetch_repos():
@@ -23,10 +54,13 @@ def fetch_repos():
             url = f"https://api.github.com/user/repos?per_page=100&page={page}&affiliation=owner"
         else:  # Actions token has no user identity: public repos only
             url = f"https://api.github.com/users/{USER}/repos?per_page=100&page={page}&type=owner"
-        req = urllib.request.Request(url, headers={
-            "Authorization": f"Bearer {TOKEN}",
-            "Accept": "application/vnd.github+json",
-        })
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Authorization": f"Bearer {TOKEN}",
+                "Accept": "application/vnd.github+json",
+            },
+        )
         with urllib.request.urlopen(req, timeout=30) as resp:
             batch = json.load(resp)
         repos += batch
@@ -35,40 +69,88 @@ def fetch_repos():
         page += 1
 
 
-def render(counts):
-    total = sum(counts.values())
-    rows = []
-    for i, (lang, n) in enumerate(counts.most_common(TOP_N)):
-        pct = 100 * n / total
-        y = 62 + i * 30
-        color = COLORS[i % len(COLORS)]
-        rows.append(
-            f'<text x="20" y="{y}" class="t">{lang}</text>'
-            f'<text x="320" y="{y}" class="t" text-anchor="end">{pct:.0f}%</text>'
-            f'<rect x="20" y="{y + 6}" width="300" height="6" rx="3" fill="#44475a"/>'
-            f'<rect x="20" y="{y + 6}" width="{3 * pct:.1f}" height="6" rx="3" fill="{color}"/>'
+def color_for(lang, idx):
+    return LANG_COLORS.get(lang, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
+
+
+def render(counts, theme_name):
+    t = THEMES[theme_name]
+    items = counts.most_common(TOP_N)
+    total = sum(n for _, n in items)
+    width = 540
+    bar_x, bar_y, bar_w, bar_h = 20, 44, width - 40, 8
+
+    segments = []
+    cursor = float(bar_x)
+    gap = 2.0
+    usable_w = bar_w - gap * max(0, len(items) - 1)
+    for idx, (lang, n) in enumerate(items):
+        seg_w = usable_w * (n / total)
+        segments.append(
+            f'<rect x="{cursor:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" '
+            f'fill="{color_for(lang, idx)}"/>'
         )
-    height = 62 + TOP_N * 30
+        cursor += seg_w + gap
+
+    legend = []
+    cols = 3
+    col_w = (width - 40) / cols
+    for idx, (lang, n) in enumerate(items):
+        row, col = divmod(idx, cols)
+        x = 20 + col * col_w
+        y = 76 + row * 24
+        pct = 100 * n / total
+        c = color_for(lang, idx)
+        legend.append(
+            f'<circle cx="{x + 4:.1f}" cy="{y - 4:.1f}" r="4" fill="{c}"/>'
+            f'<text x="{x + 14:.1f}" y="{y}" class="l">{lang} '
+            f'<tspan class="m">{pct:.0f}%</tspan></text>'
+        )
+
+    rows = (len(items) + cols - 1) // cols
+    height = 70 + rows * 24 + 8
+    clip_id = f"bar-clip-{theme_name}"
+
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="340" height="{height}" '
-        f'viewBox="0 0 340 {height}"><style>.t{{font:13px "Segoe UI",Ubuntu,sans-serif;fill:#f8f8f2}}'
-        f'.h{{font:600 16px "Segoe UI",Ubuntu,sans-serif;fill:#bd93f9}}</style>'
-        f'<rect width="340" height="{height}" rx="8" fill="#282a36"/>'
-        f'<text x="20" y="32" class="h">Top Languages (own repos)</text>' + "".join(rows) + "</svg>"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}">'
+        f"<style>"
+        f'.h{{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:{t["text"]}}}'
+        f'.s{{font:400 11px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:{t["muted"]}}}'
+        f'.l{{font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:{t["text"]}}}'
+        f'.m{{font-weight:400;fill:{t["muted"]}}}'
+        f"</style>"
+        f'<defs><clipPath id="{clip_id}">'
+        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/>'
+        f"</clipPath></defs>"
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" '
+        f'fill="{t["bg"]}" stroke="{t["border"]}"/>'
+        f'<text x="20" y="28" class="h">Languages</text>'
+        f'<text x="{width - 20}" y="28" class="s" text-anchor="end">Own repositories</text>'
+        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{t["track"]}"/>'
+        f'<g clip-path="url(#{clip_id})">{"".join(segments)}</g>'
+        f'{"".join(legend)}'
+        f"</svg>"
     )
 
 
 def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is not set")
-    repos = [r for r in fetch_repos() if r.get("language") and not r.get("archived") and not r.get("fork")]
+    repos = [
+        r
+        for r in fetch_repos()
+        if r.get("language") and not r.get("archived") and not r.get("fork")
+    ]
     if not repos:
         sys.exit("no repositories with a detected language")
     counts = Counter(r["language"] for r in repos)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        f.write(render(counts))
-    print(f"wrote {OUT}: {dict(counts.most_common(TOP_N))}")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for theme in ("light", "dark"):
+        path = os.path.join(OUT_DIR, f"top-langs-{theme}.svg")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(render(counts, theme))
+        print(f"wrote {path}: {dict(counts.most_common(TOP_N))}")
 
 
 if __name__ == "__main__":

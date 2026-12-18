@@ -15,7 +15,7 @@ jobs:
       PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - name: Generate card
+      - name: Generate cards
         if: env.PROFILE_TOKEN != ''
         env:
           # Needs a read-only PROFILE_TOKEN secret; without it this job does nothing.
@@ -26,5 +26,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/top-langs.svg
+          git add assets/top-langs-light.svg assets/top-langs-dark.svg
           git diff --cached --quiet || (git commit -m "chore: update top languages card" && git push)
