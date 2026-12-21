@@ -14,7 +14,7 @@ Building African-language and legal AI systems where retrieval accuracy and eval
 | :--- | :--- |
 | **[WorldLaw-Bench](https://github.com/Davemaina1/worldlaw-bench)** | Harbor v1.4 global multi-artifact legal, litigation, regulatory, and financial execution benchmark across 12 jurisdictions (`-51.7` pt frontier transfer gap) |
 | **[RADA](https://radacivic.com)** | 7-language Kenyan public-service and civic AI assistant over USSD, WhatsApp, and web (LINGUA Africa) |
-| **[Iroh](https://iroh.africa) & [Kenya Law OS](https://sheriallm.com)** | Sovereign Kenyan legal research & offline inference over 273,490 judgments, 500+ Acts, and 302,008 Shepardized citations |
+| **[Iroh](https://iroh.africa) & [Kenya Law OS](https://sheriallm.com)** | Proprietary on-premises Kenyan legal AI & offline inference over 273,490 judgments, 500+ Acts, and 302,008 Shepardized citations |
 | **[UNDP Every Language Matters](https://www.undp.org/digital-innovation/every-language-matters)** | Admitted to the UNDP Digital, AI and Innovation Hub global cohort |
 
 ---
