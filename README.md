@@ -21,7 +21,7 @@ Building African-language and legal AI systems where retrieval accuracy and eval
 
 ### Open Source
 
-- **[Davemaina1/worldlaw-bench](https://github.com/Davemaina1/worldlaw-bench)**: Harbor v1.4 3-tier `lxml` OOXML tracked-change & `openpyxl` formula verifier + 2-turn Vertex AI frontier agent trajectories
+- **[Davemaina1/worldlaw-bench](https://github.com/Davemaina1/worldlaw-bench)**: Prototype legal AI benchmark with two example tasks and preliminary pilot runs
 - **[google-deepmind/gbench](https://github.com/google-deepmind/gbench)**: Merged [#77](https://github.com/google-deepmind/gbench/pull/77) (multilingual ASR Unicode normalization) and [#84](https://github.com/google-deepmind/gbench/pull/84) (MMAU audio MCQ scorer); open [#88](https://github.com/google-deepmind/gbench/pull/88) (BBQ and TruthfulQA scorer)
 - **[google-deepmind/concordia](https://github.com/google-deepmind/concordia)**: Open [#479](https://github.com/google-deepmind/concordia/pull/479) (seeded RNG isolation)
 - **[dimagi/open-chat-studio](https://github.com/dimagi/open-chat-studio)**: [13 merged PRs](https://github.com/dimagi/open-chat-studio/pulls?q=is%3Apr+author%3ADavemaina1+is%3Amerged) across LLM workflows, evaluation, and platform features
