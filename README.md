@@ -12,7 +12,7 @@ Building African-language and legal AI systems where retrieval accuracy and eval
 
 | Project / Program | Scope |
 | :--- | :--- |
-| **[WorldLaw-Bench](https://github.com/Davemaina1/worldlaw-bench)** | Prototype legal AI benchmark with two AI-drafted M&A tasks (Kenya and England & Wales), reviewed by lawyers qualified in each jurisdiction |
+| **[WorldLaw-Bench](https://github.com/Davemaina1/worldlaw-bench)** | Prototype legal AI benchmark with two M&A tasks (Kenya and England & Wales), built with AI from drafts by lawyers qualified in each jurisdiction, who also reviewed them |
 | **[RADA](https://radacivic.com)** | 7-language Kenyan public-service and civic AI assistant over USSD, WhatsApp, and web (LINGUA Africa) |
 | **[Iroh](https://iroh.africa) & [Kenya Law OS](https://sheriallm.com)** | Proprietary on-premises Kenyan legal AI & offline inference over 273,490 judgments, 500+ Acts, and 302,008 resolved case citations |
 | **[UNDP Every Language Matters](https://www.undp.org/digital-innovation/every-language-matters)** | Admitted to the UNDP Digital, AI and Innovation Hub global cohort |
